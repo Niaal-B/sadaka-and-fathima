@@ -1,46 +1,94 @@
 import React from 'react';
 import {
-  PlaySquareIcon,
   CalendarIcon,
   MapPinIcon,
   MessageSquareIcon,
-  MailIcon } from
+  MailIcon,
+  Volume2Icon,
+  VolumeXIcon } from
 'lucide-react';
 
-type NavItem = {
-  label: string;
-  Icon: typeof PlaySquareIcon;
+type Props = {
+  isMusicPlaying: boolean;
+  musicAvailable: boolean;
+  onToggleMusic: () => void;
+  isMapOpen: boolean;
+  onOpenMap: () => void;
+  isContactOpen: boolean;
+  onOpenContact: () => void;
 };
 
-const items: NavItem[] = [
-{ label: 'Music', Icon: PlaySquareIcon },
-{ label: 'Calendar', Icon: CalendarIcon },
-{ label: 'Map', Icon: MapPinIcon },
-{ label: 'Contact', Icon: MessageSquareIcon },
-{ label: 'RSVP', Icon: MailIcon }];
+export function BottomNav({
+  isMusicPlaying,
+  musicAvailable,
+  onToggleMusic,
+  isMapOpen,
+  onOpenMap,
+  isContactOpen,
+  onOpenContact
+}: Props) {
+  const [decorativeActive, setDecorativeActive] = React.useState<string | null>(null);
 
+  const items = [
+  {
+    label: 'Music',
+    Icon: isMusicPlaying ? Volume2Icon : VolumeXIcon,
+    isActive: isMusicPlaying,
+    disabled: !musicAvailable,
+    onClick: onToggleMusic
+  },
+  {
+    label: 'Calendar',
+    Icon: CalendarIcon,
+    isActive: decorativeActive === 'Calendar',
+    disabled: false,
+    onClick: () => setDecorativeActive('Calendar')
+  },
+  {
+    label: 'Map',
+    Icon: MapPinIcon,
+    isActive: isMapOpen,
+    disabled: false,
+    onClick: onOpenMap
+  },
+  {
+    label: 'Contact',
+    Icon: MessageSquareIcon,
+    isActive: isContactOpen,
+    disabled: false,
+    onClick: onOpenContact
+  },
+  {
+    label: 'RSVP',
+    Icon: MailIcon,
+    isActive: decorativeActive === 'RSVP',
+    disabled: false,
+    onClick: () => setDecorativeActive('RSVP')
+  }];
 
-export function BottomNav() {
-  const [active, setActive] = React.useState('Map');
 
   return (
     <nav
       aria-label="Invitation actions"
-      className="bg-taupe/90 px-2 pt-3 pb-3 backdrop-blur-sm">
-      
+      className="bg-taupe/90 px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
+
       <ul className="grid grid-cols-5">
-        {items.map(({ label, Icon }) => {
-          const isActive = active === label;
+        {items.map(({ label, Icon, isActive, disabled, onClick }) => {
           return (
             <li key={label} className="flex">
               <button
                 type="button"
-                onClick={() => setActive(label)}
+                onClick={onClick}
+                disabled={disabled}
                 aria-current={isActive ? 'true' : undefined}
-                className={`flex w-full flex-col items-center gap-1.5 rounded-lg py-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
-                isActive ? 'text-white' : 'text-white/85 hover:text-white'}`
+                className={`flex w-full flex-col items-center gap-1.5 rounded-lg py-1 transition-all active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                disabled ?
+                'text-white/40' :
+                isActive ?
+                'text-white' :
+                'text-white/85 hover:text-white'}`
                 }>
-                
+
                 <Icon className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
                 <span className="font-sans text-[11px] font-light tracking-wide">
                   {label}

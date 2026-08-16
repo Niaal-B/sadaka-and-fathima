@@ -1,14 +1,15 @@
 import { invitation, event } from '../data/invitation';
 import { Ornament } from './Ornament';
 
-export function EventDetails() {
-  const handleMapClick = () => {
-    window.open('https://maps.google.com/?q=Kerala+Kalamandalam+Auditorium+Cheruthuruthy+Thrissur', '_blank');
-  };
+type Props = {
+  onMapClick: () => void;
+};
+
+export function EventDetails({ onMapClick }: Props) {
   return (
     <section
       aria-label="Event details"
-      className="relative overflow-hidden bg-white px-8 pb-28 pt-8 text-center">
+      className="relative overflow-hidden bg-white px-8 pb-8 pt-8 text-center">
       
       {/* Decorative florals */}
       <img
@@ -43,8 +44,8 @@ export function EventDetails() {
           {event.venueLabel}
         </h3>
         <div
-          onClick={handleMapClick}
-          className="cursor-pointer hover:opacity-80 transition-opacity relative z-50 w-full">
+          onClick={onMapClick}
+          className="cursor-pointer hover:opacity-80 active:scale-[0.98] transition-transform relative z-50 w-full">
           <p className="mt-1 font-venue text-[27px] leading-tight text-[#8f6f9c]">
             {event.venueName}
           </p>
