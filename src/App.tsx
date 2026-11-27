@@ -2,17 +2,15 @@ import React from 'react';
 import { InvitationCard } from './components/InvitationCard';
 import { InviteDetails } from './components/InviteDetails';
 import { EventDetails } from './components/EventDetails';
-import { Gallery } from './components/Gallery';
+import { FallingPetals } from './components/FallingPetals';
 import { BottomNav } from './components/BottomNav';
 import { MapModal } from './components/MapModal';
-import { ContactModal } from './components/ContactModal';
 import { useYouTubeAudio } from './hooks/useYouTubeAudio';
-import { googleMapsUrl, youtubeMusicUrl, brideContact, groomContact } from './lib/env';
+import { googleMapsUrl, youtubeMusicUrl } from './lib/env';
 import { event } from './data/invitation';
 
 export function App() {
   const [isMapOpen, setMapOpen] = React.useState(false);
-  const [isContactOpen, setContactOpen] = React.useState(false);
   const { iframeRef, videoId, isPlaying, toggle } = useYouTubeAudio(youtubeMusicUrl);
 
   return (
@@ -22,8 +20,9 @@ export function App() {
           <InvitationCard />
           <InviteDetails />
           <EventDetails onMapClick={() => setMapOpen(true)} />
-          <Gallery />
         </div>
+
+        <FallingPetals />
 
         {/* Action bar stays pinned to the bottom of the card while scrolling */}
         <div className="absolute inset-x-0 bottom-0 z-30">
@@ -32,9 +31,7 @@ export function App() {
             musicAvailable={Boolean(videoId)}
             onToggleMusic={toggle}
             isMapOpen={isMapOpen}
-            onOpenMap={() => setMapOpen(true)}
-            isContactOpen={isContactOpen}
-            onOpenContact={() => setContactOpen(true)} />
+            onOpenMap={() => setMapOpen(true)} />
 
         </div>
 
@@ -43,15 +40,6 @@ export function App() {
           onClose={() => setMapOpen(false)}
           mapsUrl={googleMapsUrl}
           venueName={event.venueName} />
-
-
-        <ContactModal
-          open={isContactOpen}
-          onClose={() => setContactOpen(false)}
-          contacts={[
-          { role: "Bride's Side", name: brideContact.name, phone: brideContact.phone },
-          { role: "Groom's Father", name: groomContact.name, phone: groomContact.phone }]} />
-
 
 
         {videoId &&

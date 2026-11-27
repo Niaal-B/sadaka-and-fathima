@@ -2,7 +2,6 @@ import React from 'react';
 import {
   CalendarIcon,
   MapPinIcon,
-  MessageSquareIcon,
   MailIcon,
   Volume2Icon,
   VolumeXIcon } from
@@ -14,8 +13,6 @@ type Props = {
   onToggleMusic: () => void;
   isMapOpen: boolean;
   onOpenMap: () => void;
-  isContactOpen: boolean;
-  onOpenContact: () => void;
 };
 
 export function BottomNav({
@@ -23,9 +20,7 @@ export function BottomNav({
   musicAvailable,
   onToggleMusic,
   isMapOpen,
-  onOpenMap,
-  isContactOpen,
-  onOpenContact
+  onOpenMap
 }: Props) {
   const [decorativeActive, setDecorativeActive] = React.useState<string | null>(null);
 
@@ -52,13 +47,6 @@ export function BottomNav({
     onClick: onOpenMap
   },
   {
-    label: 'Contact',
-    Icon: MessageSquareIcon,
-    isActive: isContactOpen,
-    disabled: false,
-    onClick: onOpenContact
-  },
-  {
     label: 'RSVP',
     Icon: MailIcon,
     isActive: decorativeActive === 'RSVP',
@@ -72,7 +60,7 @@ export function BottomNav({
       aria-label="Invitation actions"
       className="bg-taupe/90 px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
 
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-4">
         {items.map(({ label, Icon, isActive, disabled, onClick }) => {
           return (
             <li key={label} className="flex">

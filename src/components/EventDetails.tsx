@@ -1,4 +1,5 @@
 import { invitation, event } from '../data/invitation';
+import { Floral } from './Floral';
 import { Ornament } from './Ornament';
 
 type Props = {
@@ -9,20 +10,19 @@ export function EventDetails({ onMapClick }: Props) {
   return (
     <section
       aria-label="Event details"
-      className="relative overflow-hidden bg-white px-8 pb-8 pt-8 text-center">
+      className="relative overflow-hidden bg-white px-8 pb-44 pt-16 text-center">
       
       {/* Decorative florals */}
-      <img
-        src={invitation.floralTop}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-6 w-44 select-none opacity-90 mix-blend-multiply" />
-      
-      <img
-        src={invitation.floralLeft}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-12 bottom-0 w-32 select-none opacity-90 mix-blend-multiply" />
+      <Floral src={invitation.floralTop} origin="top right" className="right-0 top-0 w-[48%]" />
+      <Floral src={invitation.floralTop} flipX origin="top right" delay={0.15} className="left-0 top-0 w-[48%]" />
+
+      {/* Side garlands */}
+      <Floral src={invitation.floralLeft} origin="top left" opacity={0.7} delay={0.3} className="left-0 top-[24%] w-[36%]" />
+      <Floral src={invitation.floralLeft} flipX origin="top left" opacity={0.7} delay={0.45} className="right-0 top-[24%] w-[36%]" />
+
+      {/* Bouquets rising from the bottom corners */}
+      <Floral src={invitation.floralTop} flipY origin="top right" delay={0.5} className="right-0 bottom-16 w-[48%]" />
+      <Floral src={invitation.floralTop} flipX flipY origin="top right" delay={0.65} className="left-0 bottom-16 w-[48%]" />
       
 
       <div className="relative z-10">
@@ -34,7 +34,6 @@ export function EventDetails({ onMapClick }: Props) {
         <p className="mt-1 font-serif text-[26px] font-medium text-[#5b6172]">
           {event.date}
         </p>
-        <p className="mt-2 font-sans text-[13px] text-taupe">{event.hijri}</p>
 
         <div className="mt-7">
           <Ornament />

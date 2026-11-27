@@ -1,11 +1,11 @@
 export const invitation = {
-  intro: 'The Wedding Of',
-  bride: 'Fatima',
-  groom: 'Zahid',
-  day: 'SATURDAY',
-  date: '15 | 12 | 2026',
-  venue: 'Kerala Kalamandalam Auditorium,',
-  addressLines: ['Cheruthuruthy, Thrissur', 'Kerala, India'],
+  intro: 'The Wedding Reception Of',
+  bride: 'Fathima',
+  groom: 'Sadaka KT',
+  day: 'THURSDAY',
+  date: '24 | 12 | 2026',
+  venue: 'KT Manzil,',
+  addressLines: ['Koottampara', 'Kerala, India'],
   floralImage: "/7847d702-d215-44ad-ad85-c0e04b08dc40.jpg",
 
   floralTop: "/ef402708-1138-4ab4-9800-8666464f3960.jpg",
@@ -17,32 +17,24 @@ export const invitation = {
 export const invite = {
   bismillah: 'بسم الله الرحمن الرحيم',
   gratitude: ['With Joy and Gratitude', 'to Almighty God'],
-  host: 'Abdul Rahman',
-  hostFather: 'S/O Mohammed Haji (Late)',
-  house: 'Juma House',
-  houseArea: 'Cheruthuruthy, Thrissur',
   message: [
-  'Cordially invite your esteemed presence',
-  'with family on the auspicious',
-  'occasion of the marriage',
-  'reception of my daughter'],
+  'We cordially invite you and your family',
+  'to grace the auspicious occasion',
+  'of the wedding reception of'],
 
-  brideFull: ['Fatima Zahra', 'Abdul Rahman'],
-  groomFull: ['Zahid Hussain', 'Mohammed'],
-  groomParent: 'S/O Abdul Khader Haji'
+  brideFull: ['Fathima'],
+  groomFull: ['Sadaka KT']
 };
 
 export const event = {
-  day: 'Saturday',
-  date: '15 December 2026',
-  hijri: '25 Jumada Al-Akhirah 1448',
+  day: 'Thursday',
+  date: '24 December 2026',
   venueLabel: 'VENUE',
-  venueName: 'Kerala Kalamandalam Auditorium',
+  venueName: 'KT Manzil',
   venueAddress: [
-  'Kalamandalam Deemed University,',
-  'Cheruthuruthy,',
-  'Thrissur, Kerala 679531, India'],
+  'Koottampara,',
+  'Kerala, India'],
 
-  programmeLabel: 'EVENT PROGRAMME',
-  programmeTime: '10.00 am - 2.00 pm'
+  programmeLabel: 'RECEPTION',
+  programmeTime: '6.00 pm onwards'
 };

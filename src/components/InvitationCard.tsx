@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { invitation } from '../data/invitation';
+import { Floral } from './Floral';
 
 const rise = {
   hidden: { opacity: 0, y: 14 },
@@ -18,18 +19,47 @@ export function InvitationCard() {
       className="relative flex w-full shrink-0 flex-col overflow-hidden bg-white"
       style={{ height: '100%' }}>
       
+      {/* Top corner bouquets */}
+      <Floral
+        src={invitation.floralTop}
+        origin="top right"
+        delay={0.2}
+        className="right-0 top-0 w-[56%]" />
+      <Floral
+        src={invitation.floralTop}
+        flipX
+        origin="top right"
+        delay={0.35}
+        className="left-0 top-0 w-[56%]" />
+
+      {/* Side garlands framing the names */}
+      <Floral
+        src={invitation.floralLeft}
+        origin="top left"
+        opacity={0.5}
+        delay={0.6}
+        className="left-0 top-[14%] w-[34%]" />
+      <Floral
+        src={invitation.floralLeft}
+        flipX
+        origin="top left"
+        opacity={0.5}
+        delay={0.75}
+        className="right-0 top-[14%] w-[34%]" />
+
       {/* Floral bottom artwork */}
-      <img
+      <Floral
         src={invitation.floralImage}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[64px] w-full select-none object-cover object-bottom"
-        style={{
-          height: '52%',
-          maskImage: 'linear-gradient(to bottom, transparent 0%, #000 26%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 26%)'
+        origin="bottom left"
+        delay={0.4}
+        className="inset-x-0 bottom-[64px]"
+        style={{ height: '60%' }}
+        imgClassName="!h-full object-cover object-bottom"
+        imgStyle={{
+          maskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%)'
         }} />
-      
+
 
       <div className="relative z-10 flex flex-1 flex-col items-center px-8 pb-[64px] pt-[22%] text-center">
         <motion.p

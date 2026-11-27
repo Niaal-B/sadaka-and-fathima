@@ -1,5 +1,6 @@
 import React from 'react';
 import { invitation, invite } from '../data/invitation';
+import { Floral } from './Floral';
 
 export function InviteDetails() {
   return (
@@ -8,17 +9,13 @@ export function InviteDetails() {
       className="relative overflow-hidden bg-white px-8 pb-10 pt-12 text-center">
       
       {/* Decorative florals */}
-      <img
-        src={invitation.floralTop}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-6 -top-10 w-48 select-none opacity-90 mix-blend-multiply" />
-      
-      <img
-        src={invitation.floralLeft}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-10 bottom-0 w-40 select-none opacity-90 mix-blend-multiply" />
+      <Floral src={invitation.floralTop} origin="top right" className="right-0 top-0 w-[52%]" />
+      <Floral src={invitation.floralTop} flipX origin="top right" delay={0.15} className="left-0 top-0 w-[52%]" />
+
+      {/* Garlands rising along both sides */}
+      <Floral src={invitation.floralLeft} origin="bottom left" opacity={0.85} delay={0.3} className="left-0 bottom-0 w-[40%]" />
+      <Floral src={invitation.floralLeft} flipX origin="bottom left" opacity={0.85} delay={0.45} className="right-0 bottom-0 w-[40%]" />
+
       
 
       <div className="relative z-10">
@@ -37,16 +34,6 @@ export function InviteDetails() {
             </p>
           )}
         </div>
-
-        <h2 className="mt-7 font-serif text-[21px] font-semibold tracking-wide text-[#5b6172]">
-          {invite.host}
-        </h2>
-        <p className="mt-4 font-sans text-[13px] text-navy">{invite.hostFather}</p>
-
-        <p className="mt-6 font-sans text-[15px] font-semibold text-[#4a5568]">
-          {invite.house}
-        </p>
-        <p className="mt-1 font-sans text-[14px] text-navy">{invite.houseArea}</p>
 
         <div className="mt-9 space-y-1">
           {invite.message.map((line) =>
@@ -78,8 +65,6 @@ export function InviteDetails() {
             </span>
           )}
         </p>
-
-        <p className="mt-4 font-sans text-[13px] text-navy">{invite.groomParent}</p>
       </div>
     </section>);
 
