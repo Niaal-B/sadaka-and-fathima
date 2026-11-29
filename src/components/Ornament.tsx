@@ -6,7 +6,7 @@ export function Ornament() {
       viewBox="0 0 240 16"
       role="presentation"
       aria-hidden="true"
-      className="mx-auto h-4 w-[190px] text-[#6b7280]"
+      className="mx-auto h-4 w-[190px] text-gold/80"
       fill="none"
       stroke="currentColor"
       strokeWidth="0.8"

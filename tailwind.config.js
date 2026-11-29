@@ -6,11 +6,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: '#b39152',
-        goldsoft: '#c6a967',
-        ink: '#4a5568',
-        navy: '#3d4a6b',
-        taupe: '#b8a48c',
+        gold: '#94661f',
+        goldsoft: '#c09650',
+        ink: '#4a1f2e',
+        navy: '#5a2b38',
+        taupe: '#8c6a55',
+        wine: '#6d1d3b',
+        plum: '#4a1329',
+        blush: '#b4687f',
+        cream: '#fbf3ea',
+        sand: '#dcc2a6',
       },
       fontFamily: {
         script: ['"Great Vibes"', 'cursive'],

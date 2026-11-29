@@ -25,7 +25,7 @@ export function MapModal({ open, onClose, mapsUrl, venueName }: Props) {
         onClick={(e) => e.stopPropagation()}>
 
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-serif text-lg font-semibold text-[#5b6172]">{venueName}</h3>
+          <h3 className="font-serif text-lg font-semibold text-wine">{venueName}</h3>
           <button
             type="button"
             onClick={onClose}
@@ -36,7 +36,7 @@ export function MapModal({ open, onClose, mapsUrl, venueName }: Props) {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-black/10 bg-[#efe9e2]">
+        <div className="overflow-hidden rounded-xl border border-black/10 bg-sand">
           {embedSrc ?
           <iframe
             key={embedSrc}
@@ -57,7 +57,7 @@ export function MapModal({ open, onClose, mapsUrl, venueName }: Props) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#8f6f9c] py-3 font-sans text-sm font-medium text-white transition-transform active:scale-95">
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wine py-3 font-sans text-sm font-medium text-white transition-transform active:scale-95">
 
           <NavigationIcon className="h-4 w-4" strokeWidth={1.6} />
           Get Directions

@@ -18,10 +18,10 @@ const petals = [
 
 
 const tones = [
-['#f9d7de', '#eaa9b8'], // blush
-['#fbe5e8', '#f1bcc6'], // pale pink
-['#fff4ef', '#efd2c6'], // ivory/peach
-['#f3e2bd', '#d6b46e'] // gold fleck
+['#c9708c', '#7a1f42'], // wine rose
+['#e6a9b9', '#b4687f'], // dusty pink
+['#fbf0e4', '#e2c4a8'], // ivory
+['#f3dc9f', '#b9893e'] // gold fleck
 ];
 
 export function FallingPetals() {

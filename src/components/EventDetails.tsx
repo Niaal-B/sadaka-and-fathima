@@ -1,6 +1,8 @@
-import { invitation, event } from '../data/invitation';
-import { Floral } from './Floral';
+import { MapPinIcon } from 'lucide-react';
+import { event } from '../data/invitation';
+import { Backdrop } from './Backdrop';
 import { Ornament } from './Ornament';
+import { Panel } from './Panel';
 
 type Props = {
   onMapClick: () => void;
@@ -10,57 +12,49 @@ export function EventDetails({ onMapClick }: Props) {
   return (
     <section
       aria-label="Event details"
-      className="relative overflow-hidden bg-white px-8 pb-44 pt-16 text-center">
-      
-      {/* Decorative florals */}
-      <Floral src={invitation.floralTop} origin="top right" className="right-0 top-0 w-[48%]" />
-      <Floral src={invitation.floralTop} flipX origin="top right" delay={0.15} className="left-0 top-0 w-[48%]" />
-
-      {/* Side garlands */}
-      <Floral src={invitation.floralLeft} origin="top left" opacity={0.7} delay={0.3} className="left-0 top-[24%] w-[36%]" />
-      <Floral src={invitation.floralLeft} flipX origin="top left" opacity={0.7} delay={0.45} className="right-0 top-[24%] w-[36%]" />
-
-      {/* Bouquets rising from the bottom corners */}
-      <Floral src={invitation.floralTop} flipY origin="top right" delay={0.5} className="right-0 bottom-16 w-[48%]" />
-      <Floral src={invitation.floralTop} flipX flipY origin="top right" delay={0.65} className="left-0 bottom-16 w-[48%]" />
-      
+      className="relative overflow-hidden bg-sand px-7 pb-32 pt-20 text-center">
+      <Backdrop flipY position="center 60%" />
 
       <div className="relative z-10">
-        <Ornament />
-
-        <p className="mt-5 font-serif text-[24px] font-semibold text-[#5b6172]">
-          {event.day}
-        </p>
-        <p className="mt-1 font-serif text-[26px] font-medium text-[#5b6172]">
-          {event.date}
-        </p>
-
-        <div className="mt-7">
-          <Ornament />
-        </div>
-
-        <h3 className="mt-8 font-sans text-[15px] font-medium tracking-[0.22em] text-[#5b6172]">
-          {event.venueLabel}
-        </h3>
-        <div
-          onClick={onMapClick}
-          className="cursor-pointer hover:opacity-80 active:scale-[0.98] transition-transform relative z-50 w-full">
-          <p className="mt-1 font-venue text-[27px] leading-tight text-[#8f6f9c]">
-            {event.venueName}
+        <Panel className="px-6 py-10">
+          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.42em] text-wine/80">
+            Save the date
           </p>
-          <address className="mt-3 space-y-1.5 not-italic">
-            {event.venueAddress.map((line) =>
-            <p key={line} className="font-sans text-[14px] leading-5 text-navy">
-                {line}
-              </p>
-            )}
-          </address>
-        </div>
+          <p className="mt-4 font-serif text-[22px] font-semibold tracking-[0.04em] text-wine">
+            {event.day}
+          </p>
+          <p className="mt-0.5 font-serif text-[26px] font-medium text-plum">{event.date}</p>
 
-        <h3 className="mt-10 font-sans text-[15px] font-medium tracking-[0.2em] text-[#5b6172]">
-          {event.programmeLabel}
-        </h3>
-        <p className="mt-3 font-sans text-[15px] text-navy">{event.programmeTime}</p>
+          <div className="mt-6">
+            <Ornament />
+          </div>
+
+          <h3 className="mt-6 font-sans text-[11px] font-medium tracking-[0.38em] text-wine/80">
+            {event.venueLabel}
+          </h3>
+          <button
+            type="button"
+            onClick={onMapClick}
+            className="mt-1 w-full transition-transform hover:opacity-85 active:scale-[0.98]">
+            <p className="font-venue text-[30px] leading-tight text-wine">{event.venueName}</p>
+            <address className="mt-2 space-y-1 not-italic">
+              {event.venueAddress.map((line) =>
+              <p key={line} className="font-sans text-[13px] leading-5 text-ink">
+                  {line}
+                </p>
+              )}
+            </address>
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-white/40 px-3.5 py-1 font-sans text-[11px] tracking-[0.12em] text-wine">
+              <MapPinIcon className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+              VIEW MAP
+            </span>
+          </button>
+
+          <h3 className="mt-8 font-sans text-[11px] font-medium tracking-[0.38em] text-wine/80">
+            {event.programmeLabel}
+          </h3>
+          <p className="mt-2 font-serif text-[20px] font-medium text-plum">{event.programmeTime}</p>
+        </Panel>
       </div>
     </section>);
 

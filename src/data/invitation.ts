@@ -4,13 +4,9 @@ export const invitation = {
   groom: 'Sadaka KT',
   day: 'THURSDAY',
   date: '24 | 12 | 2026',
-  venue: 'KT Manzil,',
+  venue: 'KT Manzil',
   addressLines: ['Koottampara', 'Kerala, India'],
-  floralImage: "/7847d702-d215-44ad-ad85-c0e04b08dc40.jpg",
-
-  floralTop: "/ef402708-1138-4ab4-9800-8666464f3960.jpg",
-
-  floralLeft: "/5fb04258-86a5-4c41-bc93-9f8b638f5ef1.jpg"
+  background: '/bg-floral-wine.jpg'
 
 };
 

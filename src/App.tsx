@@ -14,8 +14,8 @@ export function App() {
   const { iframeRef, videoId, isPlaying, toggle } = useYouTubeAudio(youtubeMusicUrl);
 
   return (
-    <main className="flex min-h-full w-full items-center justify-center bg-[#efe9e2] sm:p-6">
-      <div className="relative h-[100dvh] w-full max-w-[400px] overflow-hidden bg-white shadow-xl sm:h-[660px] sm:rounded-[4px]">
+    <main className="flex min-h-full w-full items-center justify-center bg-[#e6d3c1] sm:p-6">
+      <div className="relative h-[100dvh] w-full max-w-[400px] overflow-hidden bg-sand shadow-2xl shadow-plum/30 sm:h-[660px] sm:rounded-[4px]">
         <div className="h-full overflow-y-auto overscroll-contain scroll-smooth">
           <InvitationCard />
           <InviteDetails />

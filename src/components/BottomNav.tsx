@@ -58,7 +58,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Invitation actions"
-      className="bg-taupe/90 px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
+      className="border-t border-goldsoft/40 bg-plum/85 px-2 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
 
       <ul className="grid grid-cols-4">
         {items.map(({ label, Icon, isActive, disabled, onClick }) => {
@@ -71,10 +71,10 @@ export function BottomNav({
                 aria-current={isActive ? 'true' : undefined}
                 className={`flex w-full flex-col items-center gap-1.5 rounded-lg py-1 transition-all active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
                 disabled ?
-                'text-white/40' :
+                'text-cream/35' :
                 isActive ?
-                'text-white' :
-                'text-white/85 hover:text-white'}`
+                'text-[#f3dc9f]' :
+                'text-cream/85 hover:text-[#f3dc9f]'}`
                 }>
 
                 <Icon className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />

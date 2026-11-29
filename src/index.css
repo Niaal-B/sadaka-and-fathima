@@ -77,3 +77,26 @@ a {
     display: none;
   }
 }
+
+/* Gold-foil text (names, accents). Padding keeps script swashes inside the
+   painted box so their tails don't turn transparent. */
+.text-foil {
+  display: inline-block;
+  padding: 0.08em 0.22em;
+  background: linear-gradient(100deg, #6f4511 0%, #b9893e 28%, #f3dc9f 48%, #c39548 62%, #7a4d14 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shine 7s ease-in-out infinite;
+  filter: drop-shadow(0 1px 0 rgba(255, 245, 225, 0.6));
+}
+
+@keyframes foil-shine {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-foil { animation: none; }
+}
