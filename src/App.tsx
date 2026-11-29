@@ -5,19 +5,21 @@ import { EventDetails } from './components/EventDetails';
 import { FallingPetals } from './components/FallingPetals';
 import { BottomNav } from './components/BottomNav';
 import { MapModal } from './components/MapModal';
+import { OpeningGate } from './components/OpeningGate';
 import { useYouTubeAudio } from './hooks/useYouTubeAudio';
-import { googleMapsUrl, youtubeMusicUrl } from './lib/env';
+import { googleMapsUrl, googleMapsLink, youtubeMusicUrl } from './lib/env';
 import { event } from './data/invitation';
 
 export function App() {
   const [isMapOpen, setMapOpen] = React.useState(false);
-  const { iframeRef, videoId, isPlaying, toggle } = useYouTubeAudio(youtubeMusicUrl);
+  const [isOpened, setOpened] = React.useState(false);
+  const { iframeRef, videoId, isPlaying, toggle, play } = useYouTubeAudio(youtubeMusicUrl);
 
   return (
     <main className="flex min-h-full w-full items-center justify-center bg-[#e6d3c1] sm:p-6">
       <div className="relative h-[100dvh] w-full max-w-[400px] overflow-hidden bg-sand shadow-2xl shadow-plum/30 sm:h-[660px] sm:rounded-[4px]">
         <div className="h-full overflow-y-auto overscroll-contain scroll-smooth">
-          <InvitationCard />
+          <InvitationCard revealed={isOpened} />
           <InviteDetails />
           <EventDetails onMapClick={() => setMapOpen(true)} />
         </div>
@@ -39,8 +41,15 @@ export function App() {
           open={isMapOpen}
           onClose={() => setMapOpen(false)}
           mapsUrl={googleMapsUrl}
+          directionsUrl={googleMapsLink}
           venueName={event.venueName} />
 
+
+        <OpeningGate
+          onOpen={() => {
+            setOpened(true);
+            play();
+          }} />
 
         {videoId &&
         <iframe

@@ -9,11 +9,11 @@ const rise = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, delay: 0.35 + i * 0.13, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.8, delay: 0.9 + i * 0.14, ease: [0.22, 1, 0.36, 1] }
   })
 };
 
-export function InvitationCard() {
+export function InvitationCard({ revealed = true }: { revealed?: boolean }) {
   return (
     <section
       aria-label="Wedding announcement"
@@ -26,7 +26,7 @@ export function InvitationCard() {
           <motion.p
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={0}
             className="font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-wine/80">
             {invitation.intro}
@@ -35,7 +35,7 @@ export function InvitationCard() {
           <motion.h1
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={1}
             className="mt-4 font-script text-[46px] leading-[1.05]">
             <span className="text-foil">{invitation.groom}</span>
@@ -44,7 +44,7 @@ export function InvitationCard() {
           <motion.span
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={2}
             aria-hidden="true"
             className="block font-serif text-[22px] italic text-blush">
@@ -54,7 +54,7 @@ export function InvitationCard() {
           <motion.h2
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={3}
             className="font-script text-[50px] leading-[1.05]">
             <span className="text-foil">{invitation.bride}</span>
@@ -63,7 +63,7 @@ export function InvitationCard() {
           <motion.div
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={4}
             className="mt-5">
             <Ornament />
@@ -78,7 +78,7 @@ export function InvitationCard() {
           <motion.div
             variants={rise}
             initial="hidden"
-            animate="show"
+            animate={revealed ? 'show' : 'hidden'}
             custom={5}
             className="mt-4">
             <p className="font-venue text-[25px] leading-tight text-wine">

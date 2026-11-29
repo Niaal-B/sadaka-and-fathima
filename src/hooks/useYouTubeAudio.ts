@@ -24,5 +24,13 @@ export function useYouTubeAudio(youtubeUrl: string) {
     setIsPlaying((prev) => !prev);
   }, [isPlaying, postCommand, videoId]);
 
-  return { iframeRef, videoId, isPlaying, toggle };
+  /** Start playback (call from a user gesture so the browser allows sound). */
+  const play = useCallback(() => {
+    if (!videoId || isPlaying) return;
+    postCommand('unMute');
+    postCommand('playVideo');
+    setIsPlaying(true);
+  }, [isPlaying, postCommand, videoId]);
+
+  return { iframeRef, videoId, isPlaying, toggle, play };
 }

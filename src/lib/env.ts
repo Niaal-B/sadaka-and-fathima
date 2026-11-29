@@ -1,6 +1,12 @@
+// Full google.com/maps URL — used for the in-app map preview (short links can't be embedded).
 export const googleMapsUrl =
   import.meta.env.VITE_GOOGLE_MAPS_URL ||
-  'https://www.google.com/maps/search/KT+Manzil,+Koottampara,+Kerala';
+  'https://www.google.com/maps?q=11.2603701,76.2750684';
+
+// Link opened by "Get Directions" — a share link (maps.app.goo.gl) is fine here.
+export const googleMapsLink =
+  import.meta.env.VITE_GOOGLE_MAPS_LINK ||
+  'https://maps.app.goo.gl/BMr2RaezuySherY46';
 
 export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || '';
 

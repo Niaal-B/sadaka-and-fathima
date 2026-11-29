@@ -5,10 +5,11 @@ type Props = {
   open: boolean;
   onClose: () => void;
   mapsUrl: string;
+  directionsUrl: string;
   venueName: string;
 };
 
-export function MapModal({ open, onClose, mapsUrl, venueName }: Props) {
+export function MapModal({ open, onClose, mapsUrl, directionsUrl, venueName }: Props) {
   if (!open) return null;
   const embedSrc = toMapEmbedUrl(mapsUrl);
 
@@ -54,7 +55,7 @@ export function MapModal({ open, onClose, mapsUrl, venueName }: Props) {
         </div>
 
         <a
-          href={mapsUrl}
+          href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-wine py-3 font-sans text-sm font-medium text-white transition-transform active:scale-95">
