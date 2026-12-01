@@ -9,14 +9,14 @@ import { OpeningGate } from './components/OpeningGate';
 import { RsvpModal } from './components/RsvpModal';
 import { RsvpSection } from './components/RsvpSection';
 import { useYouTubeAudio } from './hooks/useYouTubeAudio';
-import { googleMapsUrl, googleMapsLink, youtubeMusicUrl } from './lib/env';
+import { googleMapsUrl, googleMapsLink, youtubeMusicUrl, youtubeMusicStart } from './lib/env';
 import { event } from './data/invitation';
 
 export function App() {
   const [isMapOpen, setMapOpen] = React.useState(false);
   const [isOpened, setOpened] = React.useState(false);
   const [isRsvpOpen, setRsvpOpen] = React.useState(false);
-  const { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc } = useYouTubeAudio(youtubeMusicUrl);
+  const { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc } = useYouTubeAudio(youtubeMusicUrl, youtubeMusicStart);
 
   return (
     <main className="flex min-h-full w-full items-center justify-center bg-[#e6d3c1] sm:p-6">

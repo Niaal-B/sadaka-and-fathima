@@ -10,7 +10,7 @@ import { extractYouTubeId } from '../lib/env';
  * autoplay + sound, which the browser allows right after a user gesture
  * (the iframe gets allow="autoplay").
  */
-export function useYouTubeAudio(youtubeUrl: string) {
+export function useYouTubeAudio(youtubeUrl: string, startSeconds = 0) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [started, setStarted] = useState(false);
@@ -47,7 +47,7 @@ export function useYouTubeAudio(youtubeUrl: string) {
 
   /** Embed URL — only rendered once `started` is true. */
   const embedSrc = videoId ?
-  `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&playsinline=1&controls=0` :
+  `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&playsinline=1&controls=0&start=${Math.floor(startSeconds)}` :
   null;
 
   return { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc };

@@ -8,7 +8,10 @@ export const googleMapsLink =
   import.meta.env.VITE_GOOGLE_MAPS_LINK ||
   'https://maps.app.goo.gl/BMr2RaezuySherY46';
 
-export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || 'https://youtu.be/SGxMtHCisZU';
+export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || 'https://youtu.be/r9k74AGYZoU';
+
+// Second of the song where the music starts (skips the intro).
+export const youtubeMusicStart = Math.max(0, Number(import.meta.env.VITE_YOUTUBE_MUSIC_START) || 27);
 
 // Google Apps Script web-app URL (…/exec) that saves RSVPs to the Sheet.
 // See docs/RSVP_SETUP.md. If this is empty, the RSVP form shows "not set up yet".
