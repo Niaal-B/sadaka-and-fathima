@@ -16,7 +16,7 @@ export function App() {
   const [isMapOpen, setMapOpen] = React.useState(false);
   const [isOpened, setOpened] = React.useState(false);
   const [isRsvpOpen, setRsvpOpen] = React.useState(false);
-  const { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc } = useYouTubeAudio(youtubeMusicUrl, youtubeMusicStart);
+  const { iframeRef, videoId, isPlaying, toggle, play, embedSrc, onIframeLoad } = useYouTubeAudio(youtubeMusicUrl, youtubeMusicStart);
 
   return (
     <main className="flex min-h-full w-full items-center justify-center bg-[#e6d3c1] sm:p-6">
@@ -59,10 +59,12 @@ export function App() {
             play();
           }} />
 
-        {started && embedSrc &&
+        {/* Preloaded (paused, unmuted) so the seal tap can start it instantly — required on iPhone */}
+        {embedSrc &&
         <iframe
           ref={iframeRef}
           src={embedSrc}
+          onLoad={onIframeLoad}
           allow="autoplay; encrypted-media"
           style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
           title="Background music" />

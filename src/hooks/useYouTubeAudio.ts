@@ -1,54 +1,103 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { extractYouTubeId } from '../lib/env';
+
+// YouTube IFrame player states
+const PLAYING = 1;
+const BUFFERING = 3;
 
 /**
  * Background music from a hidden YouTube embed.
  *
- * The player is NOT preloaded muted: browsers pause a cross-origin video that is
- * unmuted later, because the guest's tap happened on our page, not inside the
- * YouTube frame. Instead the iframe is created on the guest's first tap with
- * autoplay + sound, which the browser allows right after a user gesture
- * (the iframe gets allow="autoplay").
+ * - The player is loaded up front, NOT autoplaying and NOT muted. On the guest's
+ *   tap we send `playVideo` straight away, inside the tap handler. iOS Safari
+ *   only allows sound when play is requested during the gesture itself, so the
+ *   player must already exist by then. (Creating it on tap fails on iPhone, and
+ *   preloading it muted then unmuting makes Chrome pause it.)
+ * - We subscribe to the player's own state messages so `isPlaying` reflects what
+ *   is really happening. If the browser blocks playback, the Music button shows
+ *   "off" and a single tap starts it.
  */
 export function useYouTubeAudio(youtubeUrl: string, startSeconds = 0) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const videoId = extractYouTubeId(youtubeUrl);
+  const confirmTimer = useRef<number>();
+  const lastStateAt = useRef(0);
 
-  const postCommand = useCallback((func: string) => {
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func, args: [] }),
-      'https://www.youtube.com'
-    );
+  const post = useCallback((payload: object) => {
+    iframeRef.current?.contentWindow?.postMessage(JSON.stringify(payload), 'https://www.youtube.com');
+  }, []);
+  const command = useCallback((func: string, args: unknown[] = []) => post({ event: 'command', func, args }), [post]);
+
+  // Listen for state updates from the player.
+  useEffect(() => {
+    if (!videoId) return;
+    const onMessage = (e: MessageEvent) => {
+      if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      if (e.source !== iframeRef.current?.contentWindow) return;
+      let data: {event?: string;info?: unknown;};
+      try {
+        data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      const info = data.info as {playerState?: number;} | number | undefined;
+      const state =
+      data.event === 'onStateChange' && typeof info === 'number' ? info :
+      info && typeof info === 'object' && typeof info.playerState === 'number' ? info.playerState :
+      undefined;
+      if (state === undefined) return;
+      lastStateAt.current = Date.now();
+      setIsPlaying(state === PLAYING || state === BUFFERING);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [videoId]);
+
+  // Once the iframe has loaded, ask the player to send us its state events.
+  const listenTimer = useRef<number>();
+  const onIframeLoad = useCallback(() => {
+    let tries = 0;
+    window.clearInterval(listenTimer.current);
+    listenTimer.current = window.setInterval(() => {
+      post({ event: 'listening', id: 'bg-music', channel: 'widget' });
+      if (++tries >= 20 || lastStateAt.current) window.clearInterval(listenTimer.current);
+    }, 250);
+  }, [post]);
+  useEffect(() => () => {
+    window.clearInterval(listenTimer.current);
+    window.clearTimeout(confirmTimer.current);
   }, []);
 
-  /** Start playback — call from a user gesture (tap). */
+  /** Start playback — must be called directly from a tap/click handler. */
   const play = useCallback(() => {
     if (!videoId) return;
-    if (!started) {
-      setStarted(true); // mounts the iframe with autoplay + sound
-    } else {
-      postCommand('unMute');
-      postCommand('playVideo');
-    }
-    setIsPlaying(true);
-  }, [postCommand, started, videoId]);
+    command('unMute');
+    command('playVideo');
+    setIsPlaying(true); // optimistic; corrected by the player's state messages
+    const requestedAt = Date.now();
+    window.clearTimeout(confirmTimer.current);
+    confirmTimer.current = window.setTimeout(() => {
+      // No state update since the request: the browser didn't start it.
+      if (lastStateAt.current < requestedAt) setIsPlaying(false);
+    }, 2500);
+  }, [command, videoId]);
+
+  const pause = useCallback(() => {
+    command('pauseVideo');
+    setIsPlaying(false);
+  }, [command]);
 
   const toggle = useCallback(() => {
-    if (!videoId) return;
-    if (isPlaying) {
-      postCommand('pauseVideo');
-      setIsPlaying(false);
-    } else {
-      play();
-    }
-  }, [isPlaying, play, postCommand, videoId]);
+    if (isPlaying) pause();else
+    play();
+  }, [isPlaying, pause, play]);
 
-  /** Embed URL — only rendered once `started` is true. */
   const embedSrc = videoId ?
-  `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&loop=1&playlist=${videoId}&playsinline=1&controls=0&start=${Math.floor(startSeconds)}` :
+  `https://www.youtube.com/embed/${videoId}?enablejsapi=1&loop=1&playlist=${videoId}` +
+  `&playsinline=1&controls=0&start=${Math.floor(startSeconds)}` +
+  `&origin=${encodeURIComponent(window.location.origin)}` :
   null;
 
-  return { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc };
+  return { iframeRef, videoId, isPlaying, toggle, play, embedSrc, onIframeLoad };
 }
