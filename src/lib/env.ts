@@ -11,8 +11,9 @@ export const googleMapsLink =
 export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || 'https://youtu.be/SGxMtHCisZU';
 
 // Google Apps Script web-app URL (…/exec) that saves RSVPs to the Sheet.
-// See docs/RSVP_SETUP.md. Empty = RSVP form shows "not set up yet".
-export const rsvpEndpoint = import.meta.env.VITE_RSVP_ENDPOINT || '';
+// See docs/RSVP_SETUP.md. If this is empty, the RSVP form shows "not set up yet".
+export const rsvpEndpoint = import.meta.env.VITE_RSVP_ENDPOINT ||
+  'https://script.google.com/macros/s/AKfycbzy5IvlqKlRUTM8a4ru4LRQHISJn1qRxFcnwkf7C_sJ9BXDSHuWTmYp4M9nRmgdHd6HQQ/exec';
 
 export function extractYouTubeId(url: string): string | null {
   if (!url) return null;
