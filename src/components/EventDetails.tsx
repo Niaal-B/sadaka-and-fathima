@@ -12,7 +12,7 @@ export function EventDetails({ onMapClick }: Props) {
   return (
     <section
       aria-label="Event details"
-      className="relative overflow-hidden bg-sand px-7 pb-32 pt-20 text-center">
+      className="relative overflow-hidden bg-sand px-7 py-20 text-center">
       <Backdrop flipY position="center 60%" />
 
       <div className="relative z-10">

@@ -8,7 +8,11 @@ export const googleMapsLink =
   import.meta.env.VITE_GOOGLE_MAPS_LINK ||
   'https://maps.app.goo.gl/BMr2RaezuySherY46';
 
-export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || '';
+export const youtubeMusicUrl = import.meta.env.VITE_YOUTUBE_MUSIC_URL || 'https://youtu.be/SGxMtHCisZU';
+
+// Google Apps Script web-app URL (…/exec) that saves RSVPs to the Sheet.
+// See docs/RSVP_SETUP.md. Empty = RSVP form shows "not set up yet".
+export const rsvpEndpoint = import.meta.env.VITE_RSVP_ENDPOINT || '';
 
 export function extractYouTubeId(url: string): string | null {
   if (!url) return null;

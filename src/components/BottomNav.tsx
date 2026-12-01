@@ -13,6 +13,8 @@ type Props = {
   onToggleMusic: () => void;
   isMapOpen: boolean;
   onOpenMap: () => void;
+  isRsvpOpen: boolean;
+  onOpenRsvp: () => void;
 };
 
 export function BottomNav({
@@ -20,7 +22,9 @@ export function BottomNav({
   musicAvailable,
   onToggleMusic,
   isMapOpen,
-  onOpenMap
+  onOpenMap,
+  isRsvpOpen,
+  onOpenRsvp
 }: Props) {
   const [decorativeActive, setDecorativeActive] = React.useState<string | null>(null);
 
@@ -49,9 +53,9 @@ export function BottomNav({
   {
     label: 'RSVP',
     Icon: MailIcon,
-    isActive: decorativeActive === 'RSVP',
+    isActive: isRsvpOpen,
     disabled: false,
-    onClick: () => setDecorativeActive('RSVP')
+    onClick: onOpenRsvp
   }];
 
 

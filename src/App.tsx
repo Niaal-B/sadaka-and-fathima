@@ -6,6 +6,8 @@ import { FallingPetals } from './components/FallingPetals';
 import { BottomNav } from './components/BottomNav';
 import { MapModal } from './components/MapModal';
 import { OpeningGate } from './components/OpeningGate';
+import { RsvpModal } from './components/RsvpModal';
+import { RsvpSection } from './components/RsvpSection';
 import { useYouTubeAudio } from './hooks/useYouTubeAudio';
 import { googleMapsUrl, googleMapsLink, youtubeMusicUrl } from './lib/env';
 import { event } from './data/invitation';
@@ -13,7 +15,8 @@ import { event } from './data/invitation';
 export function App() {
   const [isMapOpen, setMapOpen] = React.useState(false);
   const [isOpened, setOpened] = React.useState(false);
-  const { iframeRef, videoId, isPlaying, toggle, play } = useYouTubeAudio(youtubeMusicUrl);
+  const [isRsvpOpen, setRsvpOpen] = React.useState(false);
+  const { iframeRef, videoId, isPlaying, toggle, play, started, embedSrc } = useYouTubeAudio(youtubeMusicUrl);
 
   return (
     <main className="flex min-h-full w-full items-center justify-center bg-[#e6d3c1] sm:p-6">
@@ -22,6 +25,7 @@ export function App() {
           <InvitationCard revealed={isOpened} />
           <InviteDetails />
           <EventDetails onMapClick={() => setMapOpen(true)} />
+          <RsvpSection />
         </div>
 
         <FallingPetals />
@@ -33,7 +37,9 @@ export function App() {
             musicAvailable={Boolean(videoId)}
             onToggleMusic={toggle}
             isMapOpen={isMapOpen}
-            onOpenMap={() => setMapOpen(true)} />
+            onOpenMap={() => setMapOpen(true)}
+            isRsvpOpen={isRsvpOpen}
+            onOpenRsvp={() => setRsvpOpen(true)} />
 
         </div>
 
@@ -45,16 +51,18 @@ export function App() {
           venueName={event.venueName} />
 
 
+        <RsvpModal open={isRsvpOpen} onClose={() => setRsvpOpen(false)} />
+
         <OpeningGate
           onOpen={() => {
             setOpened(true);
             play();
           }} />
 
-        {videoId &&
+        {started && embedSrc &&
         <iframe
           ref={iframeRef}
-          src={`https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=${videoId}&playsinline=1&controls=0&start=32`}
+          src={embedSrc}
           allow="autoplay; encrypted-media"
           style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
           title="Background music" />
